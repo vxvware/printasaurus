@@ -1,6 +1,7 @@
 # Printasaurus: a little paper workshop
 
-Review branch: `design/playful-zine`.
+Merged into `main` on November 17, 2026. The review branch
+`design/playful-zine` is retained.
 
 The app now uses warm paper colors, dark ink outlines, yellow action buttons,
 mint and lavender accents, and an original dinosaur reading a book. The aim is
@@ -30,7 +31,7 @@ The sample document also stays the same, so it is useful for comparison.
 From the app folder:
 
 ```sh
-git switch design/playful-zine
+git switch main
 npm run dev
 ```
 
@@ -39,19 +40,20 @@ review the editor without importing a file. Visit all four workflow steps and
 generate a sample PDF to see the output preview.
 
 There was no Git repository in this directory when this work began. The
-existing app was saved on `main` as baseline commit `310031f` before any design
+existing app was saved as baseline commit `310031f` before any design
 edits. To compare source changes:
 
 ```sh
-git diff main...design/playful-zine
+git diff 310031f..main
 ```
 
-To run the original design, stop the dev server, switch to `main`, and run
-`npm run dev` again. Return with `git switch design/playful-zine`. If using
+To run the original design, stop the dev server, run
+`git switch --detach 310031f`, and run `npm run dev` again. Return to the
+current theme with `git switch main`. If using
 `npm run preview` instead, rebuild after switching branches: `dist/` is an
 ignored build artifact and does not change with Git checkout.
 
-The review branch is local and has not been merged into `main` or published.
+The merge is local; the app has not been published.
 
 ## Screenshots
 

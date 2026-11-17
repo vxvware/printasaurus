@@ -68,7 +68,7 @@ See `PLAN.md` for the revised implementation plan and `plan_review.md` for the o
 
 ## Visual design review
 
-The `design/playful-zine` branch explores a warmer zine-workshop look. See
+The warmer zine-workshop theme is now on `main`. See
 [the design review](docs/design-review.md) for before-and-after screenshots,
-validation, and instructions for comparing it with the original `main` branch.
+validation, and instructions for comparing it with the original baseline.
 The fonts and illustrations are bundled locally.

@@ -2,6 +2,8 @@
 
 A local-processing web app for turning PDFs into cropped, folded booklets. It supports automatic duplex printers, single-sided printers with manual reinsertion, and ordinary one-sided document export.
 
+Website: [printasaurus.app](https://printasaurus.app). Source: [vxvware/printasaurus](https://github.com/vxvware/printasaurus).
+
 ## Run locally
 
 Use Node.js 22.13 or newer (Node 24 LTS recommended) and npm.
@@ -34,7 +36,7 @@ Fold multiple sections separately and then assemble/bind them in order. Exportin
 
 ## Tests
 
-The independent PDF-rendering tests require Poppler's `pdftoppm` and `pdftotext` on PATH. They are test dependencies only. Browser tests use Chromium at `/usr/bin/chromium`; set `PRINTASAURUS_CHROME` to another compatible Chromium executable if needed. Playwright starts/reuses the development server on port 5178 and the production preview on port 5179. Run `npm run build` first.
+The independent PDF-rendering tests require Poppler's `pdftoppm` and `pdftotext` on PATH. They are test dependencies only. Local browser tests use Chromium at `/usr/bin/chromium`; set `PRINTASAURUS_CHROME` to another compatible Chromium executable if needed. CI installs and uses Playwright's matching Chromium version. Playwright starts/reuses the development server on port 5178 and the production preview on port 5179. Run `npm run build` first.
 
 ```sh
 npm test
@@ -65,6 +67,17 @@ Tests cover crop conversion across PDF rotations/page boxes/coordinate scales, f
 `src/core/geometry.ts` owns crop/placement coordinates; `layout.ts` owns reading-order padding and sheet ordering; `edits.ts` owns crop-rule precedence; `pdf.ts` owns import preflight and vector-preserving PDF export. PDF work runs in `pdf.worker.ts`. `pdf-viewer.ts` and `components/PdfCanvas.tsx` render local previews; `raster-quality.ts` estimates scan resolution. `App.tsx` owns the editing workflow and undo history.
 
 See `PLAN.md` for the revised implementation plan and `plan_review.md` for the original review.
+
+## Deployment
+
+GitHub Pages serves the static build at `https://printasaurus.app`. The
+[deployment workflow](.github/workflows/pages.yml) runs the engine tests,
+production build, browser workflows, and synthetic-scan test before publishing
+updates to `main`. Pull requests run the same checks without publishing. No
+Porkbun credentials or application secrets are needed in GitHub Actions.
+
+See [the hosting guide](docs/hosting.md) for DNS, HTTPS, live verification, and
+rollback instructions.
 
 ## Visual design review
 

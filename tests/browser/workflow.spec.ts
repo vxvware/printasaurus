@@ -45,6 +45,7 @@ async function fixture(count: number) {
 
 test("landing page, actual crop drag, apply to source, undo, and sharp duplex download", async ({
   page,
+  baseURL,
 }) => {
   const errors: string[] = [],
     external: string[] = [];
@@ -52,7 +53,7 @@ test("landing page, actual crop drag, apply to source, undo, and sharp duplex do
   page.on("request", (r) => {
     if (
       /^https?:/.test(r.url()) &&
-      !r.url().startsWith("http://127.0.0.1:5178")
+      new URL(r.url()).origin !== new URL(baseURL!).origin
     )
       external.push(r.url());
   });
@@ -190,13 +191,11 @@ test("image cover, PDF inserts, back-cover padding, reordering and independent c
     image.data[i + 2] = 50;
     image.data[i + 3] = 255;
   }
-  await page
-    .getByLabel("Choose PDF or image files")
-    .setInputFiles({
-      name: "cover.png",
-      mimeType: "image/png",
-      buffer: PNG.sync.write(image),
-    });
+  await page.getByLabel("Choose PDF or image files").setInputFiles({
+    name: "cover.png",
+    mimeType: "image/png",
+    buffer: PNG.sync.write(image),
+  });
   await expect(
     page.getByRole("dialog", { name: "Make room for your pages." }),
   ).toBeVisible();
@@ -210,13 +209,11 @@ test("image cover, PDF inserts, back-cover padding, reordering and independent c
   await expect(
     page.getByLabel("left crop margin", { exact: true }),
   ).toHaveValue("0");
-  await page
-    .getByLabel("Choose PDF or image files")
-    .setInputFiles({
-      name: "appendix.pdf",
-      mimeType: "application/pdf",
-      buffer: await fixture(3),
-    });
+  await page.getByLabel("Choose PDF or image files").setInputFiles({
+    name: "appendix.pdf",
+    mimeType: "application/pdf",
+    buffer: await fixture(3),
+  });
   await page.getByLabel("Pages to add", { exact: true }).fill("2-3");
   await page.getByLabel("Insert position").selectOption("back");
   await page.getByRole("button", { name: "Insert pages", exact: true }).click();
@@ -237,13 +234,11 @@ test("failed imports retain the editing session and invalid ranges explain error
   page,
 }) => {
   await sample(page);
-  await page
-    .getByLabel("Choose PDF or image files")
-    .setInputFiles({
-      name: "broken.pdf",
-      mimeType: "application/pdf",
-      buffer: Buffer.from("not a pdf"),
-    });
+  await page.getByLabel("Choose PDF or image files").setInputFiles({
+    name: "broken.pdf",
+    mimeType: "application/pdf",
+    buffer: Buffer.from("not a pdf"),
+  });
   await expect(page.getByRole("alert")).toContainText("could not be read");
   await expect(
     page.getByRole("button", { name: /^Select booklet page/ }),
@@ -260,6 +255,10 @@ test("failed imports retain the editing session and invalid ranges explain error
 test("PDF.js viewport and export geometry agree for rotated boxes at different zoom levels", async ({
   page,
 }) => {
+  test.skip(
+    !!process.env.PRINTASAURUS_TEST_URL,
+    "This test imports Vite development modules; CI runs it locally before deployment.",
+  );
   await page.goto("/");
   const result = await page.evaluate(async () => {
     // Load the app modules in the browser so this checks the real PDF.js version.

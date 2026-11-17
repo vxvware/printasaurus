@@ -30,7 +30,9 @@ import {
   RefreshCw,
   CircleHelp,
   GripVertical,
+  Sparkles,
 } from "lucide-react";
+import { BookBuddy } from "./components/BookBuddy";
 import { CropEditor } from "./components/CropEditor";
 import { PdfCanvas } from "./components/PdfCanvas";
 import {
@@ -702,7 +704,7 @@ export default function App() {
             printasaurus<span className="brand-dot">.</span>
           </span>
         </a>
-        <span className="tagline">BIG IDEAS. LITTLE BOOKS.</span>
+        <span className="tagline">a tiny book-making workshop</span>
         <div className="privacy">
           <ShieldCheck size={15} />
           <span>Your files stay on your device</span>
@@ -731,21 +733,21 @@ export default function App() {
         {!hasPages ? (
           <main className="welcome">
             <section className="intro">
-              <div className="eyebrow">
-                <Leaf size={14} /> A SMALL TOOL FOR BIG READS
+              <div className="eyebrow welcome-eyebrow">
+                <Sparkles size={16} /> FOR CURIOUS MINDS & PAPER PEOPLE
               </div>
               <h1>
-                A little book.
+                Big ideas.
                 <br />
-                <em>A lot of possibility.</em>
+                <em>Little booklets.</em>
               </h1>
               <p>
-                Give that paper, chapter, or collection of ideas
-                <br className="desktop" /> a life beyond the screen.
+                That paper you want to read? Give it a little book of its own.
+                Trim the margins, add a cover, and print something you can hold.
               </p>
               <div className="welcome-points">
                 <span>
-                  <CropIcon size={17} /> Trim the margins
+                  <CropIcon size={17} /> Crop it
                 </span>
                 <span>
                   <ImagePlus size={17} /> Make it yours
@@ -770,13 +772,13 @@ export default function App() {
                 <div className="upload-icon">
                   <Upload size={24} />
                 </div>
-                <strong>Drop your PDF here</strong>
-                <span>
-                  or <u>choose a file</u> to get started
-                </span>
-                <small>
-                  Books, research papers, and everything in between.
-                </small>
+                <div className="upload-copy">
+                  <strong>Drop your PDF here</strong>
+                  <span>
+                    or <u>choose a file</u> to get started
+                  </span>
+                  <small>Books, papers, notes. All welcome here.</small>
+                </div>
               </div>
               <button
                 className="sample-button"
@@ -786,15 +788,21 @@ export default function App() {
                   )
                 }
               >
-                Just looking? Try a sample booklet <ArrowRight size={15} />
+                <BookOpen size={17} /> Try a sample booklet{" "}
+                <ArrowRight size={16} />
               </button>
+              <p className="sample-hint">
+                No PDF handy? Take it for a little spin.
+              </p>
             </section>
             <section
               className="welcome-art"
-              aria-label="Illustration of a folded booklet"
+              role="img"
+              aria-label="A handmade booklet with a friendly dinosaur reading a tiny book"
             >
-              <div className="art-caption">FROM PDF TO PAPER</div>
+              <div className="art-caption">a new home for your big ideas</div>
               <div className="art-sheet sheet-back">
+                <FileText size={25} />
                 <div className="fake-lines" />
                 <div className="fake-lines short" />
                 <span>01</span>
@@ -805,35 +813,73 @@ export default function App() {
               </div>
               <div className="art-book">
                 <div className="book-spine" />
-                <span className="book-edition">
-                  THE POCKET COLLECTION
-                  <br />
-                  EDITION NO. 001
-                </span>
-                <Dino />
+                <span className="book-edition">THE CURIOUS READER’S CLUB</span>
                 <strong>
-                  Good things
+                  Small book.
                   <br />
-                  come in
-                  <br />
-                  <em>small pages.</em>
+                  Big adventure.
                 </strong>
+                <BookBuddy />
                 <div className="book-footer">
                   <span>PRINT / FOLD / KEEP</span>
-                  <Leaf size={18} />
+                  <span>
+                    VOL. 01 <Sparkles size={14} />
+                  </span>
                 </div>
               </div>
-              <div className="art-note">
-                Made for your hands,
+              <span className="art-sticker">
+                100%
                 <br />
-                not another open tab.
-                <svg viewBox="0 0 80 45">
+                <b>bookish.</b>
+              </span>
+              <Sparkles className="art-sparkle" size={44} aria-hidden="true" />
+              <div className="art-note">
+                Just add a fold
+                <br />& a little curiosity.
+                <svg viewBox="0 0 80 45" aria-hidden="true">
                   <path d="M4 8Q60 0 66 35m-13-8 13 8 6-14" />
                 </svg>
               </div>
             </section>
+            <section
+              className="how-it-works"
+              aria-label="From PDF to a little book"
+            >
+              <div className="how-heading">
+                <span>A LITTLE PAPER MAGIC</span>
+                <span>Three small steps. One lovely booklet.</span>
+              </div>
+              <ol className="making-steps">
+                <li>
+                  <span className="making-number">1</span>
+                  <div>
+                    <h2>Keep the good bits</h2>
+                    <p>Crop one page. Apply it to the rest.</p>
+                  </div>
+                  <Scissors size={26} aria-hidden="true" />
+                </li>
+                <li>
+                  <span className="making-number">2</span>
+                  <div>
+                    <h2>Give it some personality</h2>
+                    <p>Add a cover, a picture, or an extra page.</p>
+                  </div>
+                  <ImagePlus size={26} aria-hidden="true" />
+                </li>
+                <li>
+                  <span className="making-number">3</span>
+                  <div>
+                    <h2>Meet your new little book</h2>
+                    <p>Print the arranged pages, fold, and read.</p>
+                  </div>
+                  <BookOpen size={26} aria-hidden="true" />
+                </li>
+              </ol>
+            </section>
             <div className="welcome-footer">
-              <span>NO UPLOADS. NO ACCOUNTS. JUST YOUR PAGES.</span>
+              <span>
+                <Dino small /> Free to use. Yours to keep.
+              </span>
               <span>
                 Works with duplex & single-sided printers <Check size={14} />
               </span>

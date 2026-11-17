@@ -65,3 +65,10 @@ Tests cover crop conversion across PDF rotations/page boxes/coordinate scales, f
 `src/core/geometry.ts` owns crop/placement coordinates; `layout.ts` owns reading-order padding and sheet ordering; `edits.ts` owns crop-rule precedence; `pdf.ts` owns import preflight and vector-preserving PDF export. PDF work runs in `pdf.worker.ts`. `pdf-viewer.ts` and `components/PdfCanvas.tsx` render local previews; `raster-quality.ts` estimates scan resolution. `App.tsx` owns the editing workflow and undo history.
 
 See `PLAN.md` for the revised implementation plan and `plan_review.md` for the original review.
+
+## Visual design review
+
+The `design/playful-zine` branch explores a warmer zine-workshop look. See
+[the design review](docs/design-review.md) for before-and-after screenshots,
+validation, and instructions for comparing it with the original `main` branch.
+The fonts and illustrations are bundled locally.

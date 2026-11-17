@@ -1,0 +1,89 @@
+{
+  "initial_browser_benchmarks": [
+    {
+      "file": "[2404.17570] A manufacturable platform for photonic quantum computing.pdf",
+      "count": 20,
+      "browser": "151.0.7922.173",
+      "importedMs": 2143,
+      "exportMs": 1928,
+      "inputBytes": 14964834,
+      "outputBytes": 16960093,
+      "mainThreadHeapBefore": 8325136,
+      "mainThreadHeapAfter": 24017276,
+      "caveat": "Main-thread CDP heap is not total memory or peak worker memory. Timings include UI/browser-test overhead."
+    },
+    {
+      "file": "probability_theory.pdf",
+      "count": 759,
+      "browser": "151.0.7922.173",
+      "importedMs": 2647,
+      "exportMs": 9407,
+      "inputBytes": 5010445,
+      "outputBytes": 32784007,
+      "mainThreadHeapBefore": 7516736,
+      "mainThreadHeapAfter": 73058028,
+      "caveat": "Main-thread CDP heap is not total memory or peak worker memory. Timings include UI/browser-test overhead."
+    }
+  ],
+  "synthetic_scan": {
+    "fixture": "120 raster pages, 512 \u00d7 768 pixels each, deterministic grayscale paper noise",
+    "browser": "151.0.7922.173",
+    "sourceBytes": 42003355,
+    "outputBytes": 42045918,
+    "importMs": 9706,
+    "exportMs": 848,
+    "baselineRssBytes": 1066962944,
+    "sampledImportPeakRssBytes": 2309955584,
+    "sampledExportPeakRssBytes": 1881219072,
+    "samples": 56,
+    "caveat": "Linux aggregate RSS for Chromium processes, sampled every 250 ms; includes shared pages and baseline browser overhead. This is not a portable memory ceiling or exact peak. It excludes fixture generation in the test runner."
+  },
+  "final_browser_benchmarks": [
+    {
+      "file": "[2404.17570] A manufacturable platform for photonic quantum computing.pdf",
+      "count": 20,
+      "browser": "151.0.7922.173",
+      "importedMs": 2631,
+      "exportMs": 614,
+      "inputBytes": 14964834,
+      "outputBytes": 14622313,
+      "mainThreadHeapBefore": 7705028,
+      "mainThreadHeapAfter": 22092180,
+      "caveat": "Main-thread CDP heap is not total memory or peak worker memory. Timings include UI/browser-test overhead."
+    },
+    {
+      "file": "probability_theory.pdf",
+      "count": 759,
+      "browser": "151.0.7922.173",
+      "importedMs": 2477,
+      "exportMs": 3574,
+      "inputBytes": 5010445,
+      "outputBytes": 9073696,
+      "mainThreadHeapBefore": 8396440,
+      "mainThreadHeapAfter": 62905184,
+      "caveat": "Main-thread CDP heap is not total memory or peak worker memory. Timings include UI/browser-test overhead."
+    }
+  ],
+  "verification": {
+    "engine_tests": 52,
+    "browser_workflow_production_stress_tests": 10,
+    "local_document_browser_tests": 2,
+    "production_build": "passed",
+    "dependency_audit": "0 vulnerabilities reported after final dependency installation",
+    "environment": {
+      "os": "Linux",
+      "node_used": "20.20.2",
+      "recommended_node": ">=22.13.0",
+      "chromium": "151.0.7922.173"
+    },
+    "not_verified": [
+      "Physical duplex/simplex printing and folding",
+      "Firefox",
+      "Safari"
+    ],
+    "notes": [
+      "Node 20 completed builds/tests in this workspace, but PDF.js declares Node >=22.13.0; use the documented newer version for development.",
+      "Benchmark timings include UI automation overhead. Source PDFs are not bundled."
+    ]
+  }
+}

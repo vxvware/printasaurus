@@ -33,6 +33,9 @@ import {
   Sparkles,
 } from "lucide-react";
 import { BookBuddy } from "./components/BookBuddy";
+import { Guides } from "./components/Guides";
+import { SiteFooter } from "./components/SiteFooter";
+import { useSitePage } from "./site-navigation";
 import { CropEditor } from "./components/CropEditor";
 import { PdfCanvas } from "./components/PdfCanvas";
 import {
@@ -144,6 +147,7 @@ function download(output: Output) {
 }
 
 export default function App() {
+  const sitePage = useSitePage();
   const [history, setHistory] = useState<History>(() => ({
     past: [],
     present: initialProject(),
@@ -675,7 +679,7 @@ export default function App() {
       onDragOver={(e) => {
         if (e.dataTransfer.types.includes("Files")) {
           e.preventDefault();
-          setDragOver(true);
+          if (sitePage === "booklet") setDragOver(true);
         }
       }}
       onDragLeave={(e) => {
@@ -685,6 +689,7 @@ export default function App() {
       onDrop={(e) => {
         if (e.dataTransfer.files.length) {
           e.preventDefault();
+          if (sitePage !== "booklet") return;
           setDragOver(false);
           if (!busy) void importFiles([...e.dataTransfer.files]);
         }
@@ -693,8 +698,9 @@ export default function App() {
       <header className="topbar">
         <a
           className="brand"
-          href="#"
+          href="#/"
           onClick={(e) => {
+            if (sitePage !== "booklet") return;
             e.preventDefault();
             if (hasPages) setResetOpen(true);
           }}
@@ -705,6 +711,20 @@ export default function App() {
           </span>
         </a>
         <span className="tagline">a tiny book-making workshop</span>
+        <nav className="site-nav" aria-label="Main navigation">
+          <a
+            href="#/"
+            aria-current={sitePage === "booklet" ? "page" : undefined}
+          >
+            Make a booklet
+          </a>
+          <a
+            href="#/guides"
+            aria-current={sitePage !== "booklet" ? "page" : undefined}
+          >
+            <BookOpen size={16} aria-hidden="true" /> Guides
+          </a>
+        </nav>
         <div className="privacy">
           <ShieldCheck size={15} />
           <span>Your files stay on your device</span>
@@ -729,7 +749,14 @@ export default function App() {
           <span>PDF, PNG, or JPEG</span>
         </div>
       )}
-      <fieldset className="app-content" disabled={!!busy}>
+      {sitePage !== "booklet" && (
+        <Guides article={sitePage === "duplex-guide"} />
+      )}
+      <fieldset
+        className="app-content"
+        disabled={!!busy}
+        hidden={sitePage !== "booklet"}
+      >
         {!hasPages ? (
           <main className="welcome">
             <section className="intro">
@@ -1992,6 +2019,14 @@ export default function App() {
                           <li>Single-sided printing</li>
                         )}
                       </ol>
+                      {project.settings.mode === "duplex" && (
+                        <a
+                          className="print-guide-link"
+                          href="#/guides/duplex-booklet"
+                        >
+                          Full duplex printing guide <ArrowRight size={14} />
+                        </a>
+                      )}
                       {project.settings.mode === "simplex" && (
                         <p className="reinsertion-note">
                           {project.settings.profile.reinsertion}
@@ -2020,6 +2055,7 @@ export default function App() {
           </>
         )}
       </fieldset>
+      <SiteFooter />
       {(error || notice) && (
         <div
           className={`toast ${error ? "error" : ""}`}

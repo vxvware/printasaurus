@@ -28,6 +28,8 @@ PDFs and images are processed on your device. PDF rendering assets are bundled l
 
 **Automatic duplex:** landscape, initially short-edge flip. Check with the two-sheet calibration file before printing a book.
 
+The [first duplex booklet guide](https://printasaurus.app/#/guides/duplex-booklet) covers supplies, Chrome and CUPS settings, scaling pitfalls, folding, and stapling. The top navigation opens Guides without reloading or discarding your current booklet. Guide links use hash routes so they can be shared directly on GitHub Pages. The footer uses the VXVware logo from [hadamards.com](https://hadamards.com/vxvware-logo.png), bundled locally.
+
 **Single-sided printer:** print the fronts PDF single-sided, reinsert the stack, then print the backs PDF single-sided. Calibrate front/back rotation and back-stack order, and save reinsertion notes in a printer profile. A profile describes the whole printer/viewer workflow.
 
 **One-sided pages:** portrait reading-order export with one logical page per sheet; no booklet padding or imposition. Explicitly inserted blank pages remain.

@@ -805,6 +805,10 @@ export default function App() {
                 srcSet="/booklet-open.webp"
                 media="(prefers-reduced-motion: reduce)"
               />
+              <source
+                srcSet="/booklet-opening-small.webp"
+                media="(max-width: 850px)"
+              />
               <img
                 src="/booklet-opening.webp"
                 alt="A printed, stapled booklet opening to show two pages of a paper"

@@ -808,8 +808,8 @@ export default function App() {
               <img
                 src="/booklet-opening.webp"
                 alt="A printed, stapled booklet opening to show two pages of a paper"
-                width="760"
-                height="663"
+                width="800"
+                height="720"
               />
             </picture>
             <section

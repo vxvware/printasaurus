@@ -170,134 +170,25 @@
   transform: translate(-1px, -1px);
   box-shadow: 4px 4px 0 var(--ink);
 }
-.welcome-art {
-  position: relative;
-  height: 510px;
-  min-width: 0;
-}
-.art-sheet {
-  position: absolute;
-  width: 278px;
-  height: 365px;
-  left: 130px;
-  top: 69px;
-  border: 1.5px solid var(--ink);
-  border-radius: 4px 9px 9px 4px;
-  background: var(--white);
-  box-shadow: 4px 5px 0 #382d3b15;
-}
-.sheet-back {
-  transform: rotate(13deg);
-}
-.sheet-back > svg {
-  margin: 23px 24px 0;
-}
-.sheet-middle {
-  transform: rotate(5deg);
-  left: 105px;
-  top: 72px;
-  background: var(--lavender);
-}
-.art-sheet > span {
-  position: absolute;
-  bottom: 18px;
-  right: 23px;
-  font-size: 10px;
-}
-.fake-lines {
-  height: 64px;
-  margin: 22px 30px;
-  background: repeating-linear-gradient(
-    to bottom,
-    #c5bbae 0,
-    #c5bbae 2px,
-    transparent 2px,
-    transparent 11px
-  );
-}
-.fake-lines.short {
-  width: 130px;
-  height: 42px;
-}
-.art-book {
-  position: absolute;
-  left: 53px;
-  top: 61px;
-  width: 292px;
-  height: 380px;
-  transform: rotate(-8deg);
-  display: flex;
-  flex-direction: column;
-  background: var(--yellow);
-  border: 2px solid var(--ink);
-  border-radius: 3px 10px 10px 3px;
-  box-shadow: 6px 7px 0 var(--ink);
-  padding: 27px 22px 18px 31px;
-  color: var(--ink);
-}
-.book-spine {
-  position: absolute;
-  left: 9px;
-  top: 0;
-  bottom: 0;
-  border-left: 1px solid #382d3b55;
-}
-.book-spine::before,
-.book-spine::after {
-  content: "";
-  position: absolute;
-  left: -3px;
-  width: 5px;
-  height: 17px;
-  border: 1px solid var(--ink);
-  border-radius: 3px;
-  background: #e9e4db;
-}
-.book-spine::before {
-  top: 70px;
-}
-.book-spine::after {
-  bottom: 70px;
-}
-.book-edition {
-  font-size: 8px;
-  letter-spacing: 1.3px;
-  font-weight: 800;
-}
-.art-book > strong {
-  font: 700 32px/1.12 var(--display);
-  letter-spacing: -1px;
-  margin-top: 17px;
-}
 .book-buddy {
   width: 100%;
   height: 185px;
   margin-top: 4px;
   overflow: visible;
 }
-.book-footer {
-  display: flex;
-  justify-content: space-between;
-  gap: 6px;
-  align-items: center;
-  margin-top: auto;
-  padding-top: 11px;
-  border-top: 1px solid var(--ink);
-  font-size: 8px;
-  font-weight: 800;
-  letter-spacing: 0.8px;
+/* A real booklet made with the app. The file is transparent, so it sits on the page. */
+.welcome-art {
+  display: block;
+  min-width: 0;
+  align-self: center;
 }
-.book-footer > span:last-child {
-  display: flex;
-  align-items: center;
-  gap: 5px;
-}
-.art-sparkle {
-  position: absolute;
-  left: 6px;
-  top: 29px;
-  color: var(--coral);
-  transform: rotate(-12deg);
+.welcome-art img {
+  display: block;
+  width: 100%;
+  max-width: 600px;
+  height: auto;
+  margin: 0 auto;
+  filter: drop-shadow(7px 8px 0 #382d3b1f);
 }
 .how-it-works {
   grid-column: 1 / -1;
@@ -360,17 +251,6 @@
   .intro h1 {
     font-size: 52px;
   }
-  .art-sheet {
-    left: 94px;
-    width: 250px;
-  }
-  .sheet-middle {
-    left: 73px;
-  }
-  .art-book {
-    left: 24px;
-    width: 273px;
-  }
   .making-steps li {
     padding: 18px 14px;
     gap: 10px;
@@ -401,23 +281,6 @@
   }
   .intro > p {
     max-width: none;
-  }
-  .welcome-art {
-    width: min(430px, 100%);
-    height: 490px;
-    margin: 34px auto 0;
-  }
-  .art-sheet {
-    left: 130px;
-  }
-  .sheet-middle {
-    left: 104px;
-  }
-  .art-book {
-    left: 55px;
-  }
-  .art-sparkle {
-    left: 14px;
   }
   .how-it-works {
     margin-top: 35px;
@@ -477,54 +340,20 @@
   .sample-button {
     width: 100%;
   }
-  .welcome-art {
-    height: 440px;
-    margin-top: 36px;
-  }
-  .art-book {
-    width: 235px;
-    height: 330px;
-    left: 14px;
-    top: 48px;
-    padding: 23px 17px 15px 27px;
-  }
-  .art-book > strong {
-    font-size: 27px;
-  }
-  .book-edition {
-    font-size: 6.5px;
-  }
-  .book-buddy {
-    height: 154px;
-  }
-  .book-footer {
-    font-size: 6px;
-  }
-  .art-sheet {
-    width: 215px;
-    height: 310px;
-    left: 85px;
-    top: 55px;
-  }
-  .sheet-middle {
-    left: 57px;
-  }
-  .art-sparkle {
-    width: 29px;
-    top: 4px;
-    left: 10px;
-  }
 }
 @media (max-width: 360px) {
   .welcome {
     padding-inline: 17px;
   }
-  .welcome-art {
-    transform: scale(0.9);
-    transform-origin: top left;
-    height: 408px;
-  }
   .brand {
     font-size: 23px;
+  }
+}
+@media (max-width: 850px) {
+  .welcome-art {
+    margin-top: 30px;
+  }
+  .welcome-art img {
+    max-width: 480px;
   }
 }

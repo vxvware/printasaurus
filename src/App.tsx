@@ -32,7 +32,6 @@ import {
   GripVertical,
   Sparkles,
 } from "lucide-react";
-import { BookBuddy } from "./components/BookBuddy";
 import { Guides } from "./components/Guides";
 import { SiteFooter } from "./components/SiteFooter";
 import { useSitePage } from "./site-navigation";
@@ -801,39 +800,18 @@ export default function App() {
                 <ArrowRight size={16} />
               </button>
             </section>
-            <section
-              className="welcome-art"
-              role="img"
-              aria-label="A handmade booklet with a friendly dinosaur reading a tiny book"
-            >
-              <div className="art-sheet sheet-back">
-                <FileText size={25} />
-                <div className="fake-lines" />
-                <div className="fake-lines short" />
-                <span>01</span>
-              </div>
-              <div className="art-sheet sheet-middle">
-                <div className="fake-lines" />
-                <div className="fake-lines short" />
-              </div>
-              <div className="art-book">
-                <div className="book-spine" />
-                <span className="book-edition">THE CURIOUS READER’S CLUB</span>
-                <strong>
-                  Small book.
-                  <br />
-                  Big adventure.
-                </strong>
-                <BookBuddy />
-                <div className="book-footer">
-                  <span>PRINT / FOLD / KEEP</span>
-                  <span>
-                    VOL. 01 <Sparkles size={14} />
-                  </span>
-                </div>
-              </div>
-              <Sparkles className="art-sparkle" size={44} aria-hidden="true" />
-            </section>
+            <picture className="welcome-art">
+              <source
+                srcSet="/booklet-open.webp"
+                media="(prefers-reduced-motion: reduce)"
+              />
+              <img
+                src="/booklet-opening.webp"
+                alt="A printed, stapled booklet opening to show two pages of a paper"
+                width="760"
+                height="663"
+              />
+            </picture>
             <section
               className="how-it-works"
               aria-label="Three steps: crop, arrange, print and fold"

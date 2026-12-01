@@ -23,7 +23,7 @@ export function useSitePage(): SitePage {
         ? "Your first duplex booklet — Printasaurus"
         : page === "guides"
           ? "Guides — Printasaurus"
-          : "Printasaurus — Print a booklet.";
+          : "Printasaurus — Just Print It";
     if (previous.current === page) return;
     previous.current = page;
     const frame = requestAnimationFrame(() => {

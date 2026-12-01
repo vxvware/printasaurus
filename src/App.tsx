@@ -760,7 +760,7 @@ export default function App() {
           <main className="welcome">
             <section className="intro">
               <h1>
-                Print a <em>booklet.</em>
+                Just <em>Print It</em>
               </h1>
               <p>Turn any PDF into a booklet you can print, fold and hold.</p>
               <div

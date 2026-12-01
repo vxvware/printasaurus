@@ -760,29 +760,12 @@ export default function App() {
         {!hasPages ? (
           <main className="welcome">
             <section className="intro">
-              <div className="eyebrow welcome-eyebrow">
-                <Sparkles size={16} /> FOR CURIOUS MINDS & PAPER PEOPLE
-              </div>
               <h1>
                 Big ideas.
                 <br />
                 <em>Little booklets.</em>
               </h1>
-              <p>
-                That paper you want to read? Give it a little book of its own.
-                Trim the margins, add a cover, and print something you can hold.
-              </p>
-              <div className="welcome-points">
-                <span>
-                  <CropIcon size={17} /> Crop it
-                </span>
-                <span>
-                  <ImagePlus size={17} /> Make it yours
-                </span>
-                <span>
-                  <BookOpen size={17} /> Fold & enjoy
-                </span>
-              </div>
+              <p>Turn any PDF into a booklet you can print, fold and hold.</p>
               <div
                 className="upload-zone"
                 onClick={() => inputRef.current?.click()}
@@ -802,9 +785,8 @@ export default function App() {
                 <div className="upload-copy">
                   <strong>Drop your PDF here</strong>
                   <span>
-                    or <u>choose a file</u> to get started
+                    or <u>choose a file</u>
                   </span>
-                  <small>Books, papers, notes. All welcome here.</small>
                 </div>
               </div>
               <button
@@ -818,16 +800,12 @@ export default function App() {
                 <BookOpen size={17} /> Try a sample booklet{" "}
                 <ArrowRight size={16} />
               </button>
-              <p className="sample-hint">
-                No PDF handy? Take it for a little spin.
-              </p>
             </section>
             <section
               className="welcome-art"
               role="img"
               aria-label="A handmade booklet with a friendly dinosaur reading a tiny book"
             >
-              <div className="art-caption">a new home for your big ideas</div>
               <div className="art-sheet sheet-back">
                 <FileText size={25} />
                 <div className="fake-lines" />
@@ -854,63 +832,30 @@ export default function App() {
                   </span>
                 </div>
               </div>
-              <span className="art-sticker">
-                100%
-                <br />
-                <b>bookish.</b>
-              </span>
               <Sparkles className="art-sparkle" size={44} aria-hidden="true" />
-              <div className="art-note">
-                Just add a fold
-                <br />& a little curiosity.
-                <svg viewBox="0 0 80 45" aria-hidden="true">
-                  <path d="M4 8Q60 0 66 35m-13-8 13 8 6-14" />
-                </svg>
-              </div>
             </section>
             <section
               className="how-it-works"
-              aria-label="From PDF to a little book"
+              aria-label="Three steps: crop, arrange, print and fold"
             >
-              <div className="how-heading">
-                <span>A LITTLE PAPER MAGIC</span>
-                <span>Three small steps. One lovely booklet.</span>
-              </div>
               <ol className="making-steps">
                 <li>
                   <span className="making-number">1</span>
-                  <div>
-                    <h2>Keep the good bits</h2>
-                    <p>Crop one page. Apply it to the rest.</p>
-                  </div>
+                  <h2>Crop</h2>
                   <Scissors size={26} aria-hidden="true" />
                 </li>
                 <li>
                   <span className="making-number">2</span>
-                  <div>
-                    <h2>Give it some personality</h2>
-                    <p>Add a cover, a picture, or an extra page.</p>
-                  </div>
+                  <h2>Arrange</h2>
                   <ImagePlus size={26} aria-hidden="true" />
                 </li>
                 <li>
                   <span className="making-number">3</span>
-                  <div>
-                    <h2>Meet your new little book</h2>
-                    <p>Print the arranged pages, fold, and read.</p>
-                  </div>
+                  <h2>Print & fold</h2>
                   <BookOpen size={26} aria-hidden="true" />
                 </li>
               </ol>
             </section>
-            <div className="welcome-footer">
-              <span>
-                <Dino small /> Free to use. Yours to keep.
-              </span>
-              <span>
-                Works with duplex & single-sided printers <Check size={14} />
-              </span>
-            </div>
           </main>
         ) : (
           <>

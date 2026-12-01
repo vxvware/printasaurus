@@ -71,15 +71,11 @@
 .intro {
   min-width: 0;
 }
-.welcome-eyebrow {
-  color: var(--coral);
-  letter-spacing: 1.1px;
-}
 .intro h1 {
   color: var(--ink);
   font: 700 clamp(48px, 4.8vw, 66px)/1.08 var(--display);
   letter-spacing: -2.6px;
-  margin: 21px 0 23px;
+  margin: 0 0 23px;
 }
 .intro h1 em {
   font-style: normal;
@@ -103,28 +99,7 @@
   font-size: 16px;
   line-height: 1.75;
   max-width: 470px;
-}
-.welcome-points {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px 20px;
-  margin: 23px 0;
-  font-size: 12px;
-  font-weight: 700;
-}
-.welcome-points span {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-}
-.welcome-points span:nth-child(1) svg {
-  color: #985172;
-}
-.welcome-points span:nth-child(2) svg {
-  color: #557044;
-}
-.welcome-points span:nth-child(3) svg {
-  color: #a25136;
+  margin-bottom: 24px;
 }
 .upload-zone {
   padding: 26px 24px;
@@ -172,10 +147,6 @@
   text-underline-offset: 3px;
   font-weight: 800;
 }
-.upload-zone small {
-  margin-top: 3px;
-  font-size: 11px;
-}
 .sample-button {
   display: flex;
   align-items: center;
@@ -199,21 +170,10 @@
   transform: translate(-1px, -1px);
   box-shadow: 4px 4px 0 var(--ink);
 }
-.intro > .sample-hint {
-  font-size: 11px;
-  padding-left: 2px;
-}
 .welcome-art {
   position: relative;
   height: 510px;
   min-width: 0;
-}
-.art-caption {
-  position: absolute;
-  top: 2px;
-  right: 24px;
-  font: 700 16px var(--display);
-  transform: rotate(4deg);
 }
 .art-sheet {
   position: absolute;
@@ -332,25 +292,6 @@
   align-items: center;
   gap: 5px;
 }
-.art-sticker {
-  position: absolute;
-  right: 6px;
-  top: 303px;
-  padding: 23px 16px;
-  width: 101px;
-  height: 101px;
-  border: 2px solid var(--ink);
-  border-radius: 50%;
-  background: #eeb6a2;
-  box-shadow: 3px 3px 0 var(--ink);
-  transform: rotate(12deg);
-  text-align: center;
-  font-size: 15px;
-  line-height: 1.5;
-}
-.art-sticker b {
-  font: 700 17px var(--display);
-}
 .art-sparkle {
   position: absolute;
   left: 6px;
@@ -358,42 +299,9 @@
   color: var(--coral);
   transform: rotate(-12deg);
 }
-.art-note {
-  position: absolute;
-  bottom: 0;
-  right: 26px;
-  font: 700 16px/1.5 var(--display);
-  transform: rotate(-4deg);
-}
-.art-note svg {
-  position: absolute;
-  left: -76px;
-  top: -8px;
-  width: 68px;
-  fill: none;
-  stroke: var(--ink);
-  stroke-width: 2;
-  transform: rotate(165deg);
-}
 .how-it-works {
   grid-column: 1 / -1;
-  margin-top: 43px;
-}
-.how-heading {
-  display: flex;
-  gap: 15px;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 17px;
-}
-.how-heading > span:first-child {
-  font-size: 10px;
-  letter-spacing: 1.5px;
-  font-weight: 800;
-}
-.how-heading > span:last-child {
-  font-size: 12px;
-  color: var(--muted);
+  margin: 43px 0 48px;
 }
 .making-steps {
   display: grid;
@@ -435,33 +343,8 @@
   font: 700 16px/1.25 var(--display);
   letter-spacing: -0.25px;
 }
-.making-steps p {
-  font-size: 11px;
-  line-height: 1.5;
-  margin-top: 5px;
-}
 .making-steps li > svg {
   margin-left: auto;
-}
-.welcome-footer {
-  grid-column: 1 / -1;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 15px;
-  padding: 25px 0 20px;
-  font-size: 11px;
-  color: var(--muted);
-}
-.welcome-footer > span {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-.welcome-footer .dino {
-  color: var(--ink);
-  width: 22px;
-  height: 22px;
 }
 @media (max-width: 1120px) {
   .tagline {
@@ -487,18 +370,6 @@
   .art-book {
     left: 24px;
     width: 273px;
-  }
-  .art-caption {
-    right: 10px;
-    font-size: 14px;
-  }
-  .art-sticker {
-    right: 0;
-    top: 340px;
-  }
-  .art-note {
-    right: 10px;
-    bottom: -5px;
   }
   .making-steps li {
     padding: 18px 14px;
@@ -536,10 +407,6 @@
     height: 490px;
     margin: 34px auto 0;
   }
-  .art-caption {
-    top: 0;
-    right: 30px;
-  }
   .art-sheet {
     left: 130px;
   }
@@ -552,17 +419,8 @@
   .art-sparkle {
     left: 14px;
   }
-  .art-sticker {
-    right: 0;
-    top: 295px;
-  }
   .how-it-works {
     margin-top: 35px;
-  }
-  .how-heading {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 6px;
   }
   .making-steps {
     grid-template-columns: 1fr;
@@ -576,12 +434,6 @@
   }
   .making-steps h2 {
     font-size: 19px;
-  }
-  .making-steps p {
-    font-size: 13px;
-  }
-  .welcome-footer {
-    flex-wrap: wrap;
   }
 }
 @media (max-width: 520px) {
@@ -603,23 +455,13 @@
   .welcome {
     padding: 31px 23px 0;
   }
-  .welcome-eyebrow {
-    font-size: 9px;
-    gap: 6px;
-    letter-spacing: 0.65px;
-  }
   .intro h1 {
     font-size: clamp(39px, 11.8vw, 60px);
     letter-spacing: -1.7px;
-    margin-block: 20px 25px;
+    margin-block: 0 25px;
   }
   .intro > p {
     font-size: 14px;
-  }
-  .welcome-points {
-    gap: 8px 13px;
-    font-size: 11px;
-    margin-block: 18px;
   }
   .upload-zone {
     padding: 23px 15px;
@@ -632,14 +474,8 @@
   .upload-zone strong {
     font-size: 17px;
   }
-  .upload-zone small {
-    font-size: 10px;
-  }
   .sample-button {
     width: 100%;
-  }
-  .intro > .sample-hint {
-    text-align: center;
   }
   .welcome-art {
     height: 440px;
@@ -673,33 +509,10 @@
   .sheet-middle {
     left: 57px;
   }
-  .art-caption {
-    font-size: 12px;
-    right: 5px;
-  }
   .art-sparkle {
     width: 29px;
     top: 4px;
     left: 10px;
-  }
-  .art-sticker {
-    width: 78px;
-    height: 78px;
-    padding: 15px 8px;
-    font-size: 12px;
-    top: 290px;
-    right: 2px;
-  }
-  .art-sticker b {
-    font-size: 13px;
-  }
-  .art-note {
-    font-size: 14px;
-    right: 12px;
-  }
-  .art-note svg {
-    width: 56px;
-    left: -66px;
   }
 }
 @media (max-width: 360px) {
@@ -710,10 +523,6 @@
     transform: scale(0.9);
     transform-origin: top left;
     height: 408px;
-  }
-  .welcome-points {
-    gap: 9px;
-    font-size: 10px;
   }
   .brand {
     font-size: 23px;

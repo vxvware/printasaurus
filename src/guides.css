@@ -41,14 +41,14 @@
   display: block;
   flex-shrink: 0;
   width: 96px;
-  padding: 10px;
-  background: var(--ink);
-  border-radius: 12px;
 }
 .vxvware-mark img {
   display: block;
   width: 100%;
   height: auto;
+  /* The mark is light grey on transparent: show it in ink, straight on the paper. */
+  filter: brightness(0);
+  opacity: 0.82;
 }
 .site-footer p:first-child {
   font-weight: 800;

@@ -167,9 +167,9 @@ export function Guides({ article = false }: { article?: boolean }) {
         <h2>Make your print-ready PDF</h2>
         <ol>
           <li>
-            <a href="#/">Open Printasaurus</a> and choose a PDF, or try the
-            sample booklet. Visiting these guides in the same tab keeps your
-            booklet edits; reloading the tab does not.
+            <a href="#/">Open Printasaurus</a> and choose a PDF. Visiting these
+            guides in the same tab keeps your booklet edits; reloading the tab
+            does not.
           </li>
           <li>
             Crop unwanted margins in <strong>Crop margins</strong> and apply the

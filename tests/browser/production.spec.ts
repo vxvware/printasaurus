@@ -1,6 +1,7 @@
 import { test, expect } from "@playwright/test";
 import { PDFDocument } from "@cantoo/pdf-lib";
 import { readFile } from "node:fs/promises";
+import { uploadSample } from "./fixtures";
 
 test("production bundle renders local assets and downloads a real booklet", async ({
   page,
@@ -14,7 +15,7 @@ test("production bundle renders local assets and downloads a real booklet", asyn
   await page.goto(
     process.env.PRINTASAURUS_TEST_URL || "http://127.0.0.1:5179/",
   );
-  await page.getByRole("button", { name: /Try a sample booklet/ }).click();
+  await uploadSample(page);
   await expect(page.getByTestId("crop-overlay")).toBeVisible();
   await page.getByLabel("right crop margin", { exact: true }).fill("8");
   await page.getByRole("button", { name: "Apply crop", exact: true }).click();

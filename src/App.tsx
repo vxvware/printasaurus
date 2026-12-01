@@ -760,9 +760,7 @@ export default function App() {
           <main className="welcome">
             <section className="intro">
               <h1>
-                Big ideas.
-                <br />
-                <em>Little booklets.</em>
+                Print a <em>booklet.</em>
               </h1>
               <p>Turn any PDF into a booklet you can print, fold and hold.</p>
               <div
@@ -788,17 +786,6 @@ export default function App() {
                   </span>
                 </div>
               </div>
-              <button
-                className="sample-button"
-                onClick={() =>
-                  void run("Opening the sample booklet…", async () =>
-                    openSource(await loadSample()),
-                  )
-                }
-              >
-                <BookOpen size={17} /> Try a sample booklet{" "}
-                <ArrowRight size={16} />
-              </button>
             </section>
             <picture className="welcome-art">
               <source

@@ -2,11 +2,12 @@ import { test, expect, type Page } from "@playwright/test";
 import { PDFDocument, StandardFonts, rgb, degrees } from "@cantoo/pdf-lib";
 import { readFile } from "node:fs/promises";
 import { createRequire } from "node:module";
+import { uploadSample } from "./fixtures";
 const require = createRequire(import.meta.url),
   { PNG } = require("pngjs");
 async function sample(page: Page) {
   await page.goto("/");
-  await page.getByRole("button", { name: /Try a sample booklet/ }).click();
+  await uploadSample(page);
   await expect(
     page.getByRole("heading", { name: "Keep the good stuff." }),
   ).toBeVisible();

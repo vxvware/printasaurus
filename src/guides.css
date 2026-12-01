@@ -30,8 +30,9 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 22px;
-  padding: 28px 24px;
+  gap: 18px;
+  margin-top: auto;
+  padding: 14px 24px;
   border-top: 1px solid var(--border);
   background: var(--soft);
   font-size: 13px;
@@ -40,7 +41,7 @@
 .vxvware-mark {
   display: block;
   flex-shrink: 0;
-  width: 96px;
+  width: 72px;
 }
 .vxvware-mark img {
   display: block;
@@ -61,6 +62,8 @@
   text-decoration: underline;
 }
 .guides-page {
+  width: 100%;
+  min-width: 0;
   max-width: 980px;
   padding: 48px 32px 64px;
   margin: 0 auto;
@@ -391,7 +394,7 @@
     padding-inline: 18px;
   }
   .vxvware-mark {
-    width: 78px;
+    width: 64px;
   }
   .site-footer {
     font-size: 12px;

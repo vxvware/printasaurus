@@ -6,7 +6,7 @@ export function SiteFooter() {
       </a>
       <div>
         <p>
-          A little project by <a href="https://vxvware.com">VXVware</a>
+          A project by <a href="https://vxvware.com">VXVware</a>
         </p>
         <p className="site-credit">
           <a href="https://trevorvincent.com/">Trevor Vincent</a>

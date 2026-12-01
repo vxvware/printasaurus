@@ -1,4 +1,5 @@
 import { test, expect } from "@playwright/test";
+import { uploadSample } from "./fixtures";
 
 const site = process.env.PRINTASAURUS_TEST_URL || "http://127.0.0.1:5179/";
 
@@ -8,7 +9,7 @@ test("guides and browser history preserve booklet edits and generated output", a
   const errors: string[] = [];
   page.on("pageerror", (error) => errors.push(error.message));
   await page.goto(site);
-  await page.getByRole("button", { name: /Try a sample booklet/ }).click();
+  await uploadSample(page);
   await expect(page.getByTestId("crop-overlay")).toBeVisible();
   await page.getByLabel("right crop margin", { exact: true }).fill("8");
   await page.getByRole("button", { name: "Apply crop", exact: true }).click();
@@ -79,6 +80,6 @@ test("mobile guide deep links load with local branding and readable commands", a
     .getByRole("link", { name: "Make a booklet" })
     .click();
   await expect(
-    page.getByRole("button", { name: /Try a sample booklet/ }),
+    page.getByRole("button", { name: "Upload a PDF" }),
   ).toBeVisible();
 });

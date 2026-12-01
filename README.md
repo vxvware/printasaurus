@@ -13,13 +13,13 @@ npm install
 npm run dev
 ```
 
-Open the local URL printed by Vite. The app includes a sample booklet, so no document is needed to try it. `npm run build` produces a static site in `dist/`; `npm run preview` serves that build. Host it at the root of a domain. Production requires no application server or Python installation.
+Open the local URL printed by Vite and choose a PDF to get started. `npm run build` produces a static site in `dist/`; `npm run preview` serves that build. Host it at the root of a domain. Production requires no application server or Python installation.
 
 PDFs and images are processed on your device. PDF rendering assets are bundled locally; documents are never sent to an external service. Paper preferences and named printer profiles are stored locally. **Editing sessions are not saved across reloads.** The app requests a browser warning before leaving a session, but browser crashes and forced shutdowns cannot be protected against. Downloading a PDF does not save an editable project.
 
 ## Make a booklet
 
-1. Import a PDF, or try the sample. Use **Import** to choose source ranges such as `13-20` or `1-8, 12`.
+1. Import a PDF. Use **Import** to choose source ranges such as `13-20` or `1-8, 12`.
 2. In **Crop margins**, draw a rectangle, resize its corners, or enter margins in millimetres/inches. Drag inside an existing crop to move it; Shift-drag draws a new rectangle. Cropping uses the source orientation; a page's added rotation is applied afterward.
 3. Apply the crop to the selected source, a source range, odd/even source pages, or one page. Individual overrides take precedence. Applying to a source does not affect inserted files. Use **Clear source crops & overrides** to start over.
 4. In **Arrange pages**, add PDFs or PNG/JPEG images, pick PDF pages, insert blanks, rotate, duplicate, remove, or reorder pages. Set an insert as a front/back cover; an optional blank inside cover keeps content on a right-hand page. Padding is placed before a designated back cover. Moving a cover away from its edge makes it an ordinary page.

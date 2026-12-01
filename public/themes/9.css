@@ -1,0 +1,247 @@
+/* 9 · Field notes — kraft paper, typewriter text, pencil headings. */
+@font-face {
+  font-family: "Caveat";
+  src: url("/themes/fonts/caveat-latin-wght-normal.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Courier Prime";
+  src: url("/themes/fonts/courier-prime-latin-400-normal.woff2") format("woff2");
+  font-weight: 400 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Courier Prime";
+  src: url("/themes/fonts/courier-prime-latin-700-normal.woff2") format("woff2");
+  font-weight: 600 800;
+  font-display: swap;
+}
+:root {
+  --ink: #2f2318;
+  --ink-hover: #1c140c;
+  --muted: #594632;
+  --border: #a48d69;
+  --paper: #d6c19a;
+  --white: #f5edd9;
+  --coral: #a3301d;
+  --yellow: #2f5d3a;
+  --on-accent: #f5edd9;
+  --yellow-hover: #3c7449;
+  --mint: #dfe3b8;
+  --lavender: #ece0c2;
+  --lavender-hover: #e2d3ae;
+  --peach: #eccfa5;
+  --soft: #cbb58c;
+  --surface-2: #cbb58c;
+  --stage: #bfa87f;
+  --stage-dot: #a48d69;
+  --hover: #e6d8b5;
+  --focus: #2f5d3a;
+  --note: #f8eaa6;
+  --note-border: #b79d3a;
+  --warning-ink: #57420f;
+  --sticker: transparent;
+  --supplies: #e9e6c4;
+  --danger: #a3301d;
+  --logo-bg: #2f2318;
+  --backdrop: #2f231899;
+  --crop: #2f5d3a;
+  --crop-tag: #2f5d3a;
+  --display: "Caveat", "Segoe Print", "Bradley Hand", cursive;
+  --body: "Courier Prime", "Courier New", Courier, monospace;
+
+  --shadow-soft: #2f231833;
+  --sh-1: 1px 2px 0 #2f231840;
+  --sh-2: 1px 2px 3px #2f231859;
+  --sh-2h: 2px 4px 7px #2f231866;
+  --sh-3: 2px 5px 12px #2f231859;
+  --sh-modal: 4px 12px 40px #2f231880;
+  --sh-soft: 2px 4px 10px #2f231840;
+  --sh-faint: 2px 4px 10px #2f231840;
+  --sh-upload: 2px 4px 10px #2f231840;
+  --sh-upload-h: 3px 6px 14px #2f231859;
+  --sh-art: 5px 9px 20px #2f231873;
+  --sh-step: 1px 3px 6px #2f23184d;
+  --sh-paper: 1px 2px 5px #2f231859;
+  --lift: translateY(-1px);
+  --r-sm: 2px;
+  --r-md: 3px;
+  --r-lg: 3px;
+  --r-xl: 4px;
+  --r-pill: 3px;
+  --r-tip: 2px;
+  --track: 0;
+
+  --dino-body: #83a86c;
+  --dino-belly: #cdd9aa;
+  --dino-spikes: #c5633d;
+  --dino-cheek: #d98a6a;
+  --dino-book: #2f5d3a;
+  --dino-page: #f5edd9;
+  --dino-star: #e3b23c;
+  --art-cover: #b89e72;
+  --art-ink: #2f2318;
+}
+/* paper fibre */
+html {
+  background:
+    repeating-linear-gradient(
+      102deg,
+      transparent 0 3px,
+      #2f23180a 3px 4px,
+      transparent 4px 9px
+    ),
+    repeating-linear-gradient(
+      -14deg,
+      transparent 0 5px,
+      #ffffff12 5px 6px,
+      transparent 6px 13px
+    ),
+    #d6c19a;
+}
+.topbar,
+.editor-area,
+.editor-bottom {
+  background: transparent;
+}
+.topbar {
+  border-bottom: 1.5px dashed var(--ink);
+}
+.brand {
+  font-size: 38px;
+}
+.intro h1 {
+  font-size: clamp(60px, 6vw, 84px);
+  line-height: 0.95;
+}
+.intro h1 em::after {
+  bottom: -4px;
+  height: 9px;
+  border-top-width: 4px;
+  opacity: 0.8;
+}
+.editor-heading h1 {
+  font-size: 44px;
+}
+.guides-page h1 {
+  font-size: clamp(46px, 5.6vw, 68px);
+}
+.guides-page h2 {
+  font-size: 34px;
+}
+.panel-title h2 {
+  font-size: 26px;
+}
+.tip strong {
+  font-size: 23px;
+}
+.making-steps h2 {
+  font-size: 23px;
+}
+.art-book > strong {
+  font-size: 40px;
+}
+.art-caption,
+.art-note {
+  font-size: 23px;
+}
+.art-sticker b {
+  font-size: 22px;
+}
+.insert-modal h2,
+.busy-modal h2 {
+  font-size: 36px;
+}
+.intro > p {
+  font-size: 15px;
+}
+.eyebrow {
+  letter-spacing: 0.14em;
+}
+.button,
+.sample-button {
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.upload-icon {
+  border-color: var(--yellow);
+}
+/* index cards with a red rule */
+.making-steps li:nth-child(n) {
+  background:
+    linear-gradient(#a3301d66, #a3301d66) 0 14px / 100% 1px no-repeat,
+    var(--white);
+  border: 0;
+  padding-top: 28px;
+}
+.document-card,
+.guide-section,
+.guide-card {
+  border: 0;
+}
+.guide-card {
+  background:
+    linear-gradient(#a3301d66, #a3301d66) 0 18px / 100% 1px no-repeat,
+    var(--white);
+}
+/* a rubber stamp */
+.art-sticker {
+  border: 3px double var(--coral);
+  color: var(--coral);
+  box-shadow: none;
+  opacity: 0.9;
+}
+.art-sheet {
+  border-width: 1px;
+}
+.art-sheet.sheet-middle {
+  background: #e9e6c4;
+}
+/* legal-pad note */
+.tip {
+  border: 0;
+  box-shadow: var(--sh-2);
+  transform: rotate(-0.8deg);
+  background:
+    repeating-linear-gradient(transparent 0 21px, #7fa0b859 21px 22px),
+    var(--note);
+}
+.step-number,
+.making-number,
+.guide-step {
+  font-family: var(--display);
+  font-size: 17px;
+}
+.step {
+  letter-spacing: -0.03em;
+}
+.workflow {
+  background: var(--white);
+}
+.guide-note {
+  border-left-style: double;
+  border-left-width: 6px;
+}
+@media (max-width: 520px) {
+  .step {
+    font-size: 9px;
+    letter-spacing: -0.05em;
+  }
+  .step-number {
+    font-size: 13px;
+  }
+  .intro h1 {
+    font-size: clamp(50px, 15vw, 70px);
+  }
+  .brand {
+    font-size: 32px;
+  }
+  .art-book > strong {
+    font-size: 31px;
+  }
+  .art-caption,
+  .art-note {
+    font-size: 19px;
+  }
+}

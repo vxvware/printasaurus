@@ -1,0 +1,237 @@
+/* 10 · Clean studio — quiet neutrals, hairlines, one indigo accent. */
+@font-face {
+  font-family: "Inter";
+  src: url("/themes/fonts/inter-latin-wght-normal.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+:root {
+  --ink: #18181b;
+  --ink-hover: #000;
+  --muted: #666672;
+  --border: #e4e4e7;
+  --paper: #fafafa;
+  --white: #fff;
+  --coral: #4f46e5;
+  --yellow: #4f46e5;
+  --on-accent: #fff;
+  --yellow-hover: #4338ca;
+  --mint: #eef2ff;
+  --lavender: #eef2ff;
+  --lavender-hover: #e0e7ff;
+  --peach: #fff;
+  --soft: #f4f4f5;
+  --surface-2: #f4f4f5;
+  --stage: #f0f0f2;
+  --stage-dot: #d6d6dc;
+  --hover: #f0f0f3;
+  --focus: #4f46e5;
+  --note: #fffbeb;
+  --note-border: #fde68a;
+  --warning-ink: #92400e;
+  --sticker: #eef2ff;
+  --supplies: #f8fafc;
+  --danger: #dc2626;
+  --logo-bg: #18181b;
+  --backdrop: #18181b66;
+  --crop: #4f46e5;
+  --crop-tag: #4f46e5;
+  --display: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --body: "Inter", ui-sans-serif, system-ui, sans-serif;
+
+  --line: #e4e4e7;
+  --select-line: #4f46e5;
+  --sh-1: 0 1px 2px #0000000d;
+  --sh-2: 0 1px 2px #00000014;
+  --sh-2h: 0 2px 8px #0000001f;
+  --sh-3: 0 4px 18px #00000014;
+  --sh-modal: 0 24px 64px #00000038;
+  --sh-soft: 0 1px 3px #0000000f;
+  --sh-faint: 0 2px 10px #00000014;
+  --sh-upload: 0 1px 3px #0000000f;
+  --sh-upload-h: 0 0 0 4px #4f46e51f;
+  --sh-art: 0 24px 48px #0000002e;
+  --sh-step: 0 1px 3px #0000000f;
+  --sh-paper: 0 1px 4px #0000001f;
+  --lift: none;
+  --r-sm: 6px;
+  --r-md: 8px;
+  --r-lg: 12px;
+  --r-xl: 16px;
+  --r-pill: 999px;
+  --r-tip: 10px;
+  --rot: 0;
+  --track: 1;
+
+  --art-cover: #e0e7ff;
+  --art-ink: #18181b;
+  --dino-book: #818cf8;
+  --dino-star: #fde68a;
+}
+:root {
+  -webkit-font-smoothing: antialiased;
+}
+.topbar {
+  border-bottom-width: 1px;
+  background: #fff;
+}
+.workflow {
+  border-bottom-width: 1px;
+}
+.brand {
+  font-size: 22px;
+  letter-spacing: -0.04em;
+}
+.brand > .dino.small {
+  border: 0;
+  background: var(--coral);
+  color: #fff;
+  border-radius: 10px;
+  width: 36px;
+  height: 36px;
+}
+.dino circle {
+  fill: var(--coral);
+}
+.intro h1 {
+  letter-spacing: -0.045em;
+  line-height: 1.04;
+}
+.intro h1 em::after {
+  display: none;
+}
+.editor-heading h1 {
+  font-size: 28px;
+  letter-spacing: -0.03em;
+}
+.guides-page h1 {
+  letter-spacing: -0.04em;
+}
+.eyebrow {
+  font-weight: 600;
+  letter-spacing: 0.08em;
+}
+.button,
+.sample-button,
+.step-number,
+.making-steps li,
+.making-number,
+.document-card,
+.guide-card,
+.toast,
+.insert-modal,
+.busy-modal {
+  border-width: 1px;
+}
+.button,
+.sample-button,
+.site-nav a {
+  font-weight: 600;
+}
+.button:hover {
+  background: var(--hover);
+  color: var(--ink);
+}
+.button.primary {
+  border-color: var(--yellow);
+}
+.button.primary:hover {
+  background: var(--yellow-hover);
+  color: #fff;
+}
+.site-nav a[aria-current="page"] {
+  background: var(--mint);
+  color: var(--coral);
+  border-color: transparent;
+}
+.sample-button {
+  color: var(--coral);
+  border-color: transparent;
+}
+.upload-zone {
+  border: 1.5px dashed #c7c7d1;
+}
+.upload-zone:hover,
+.upload-zone:focus-visible {
+  background: #fff;
+  border-color: var(--coral);
+}
+.upload-icon {
+  border: 0;
+  background: var(--mint);
+  color: var(--coral);
+}
+.making-steps li:nth-child(n) {
+  background: #fff;
+}
+.making-number {
+  background: var(--mint);
+  color: var(--coral);
+  border: 0;
+}
+.art-book {
+  border-width: 1px;
+  border-color: #c7d2fe;
+}
+.art-sheet {
+  border-width: 1px;
+  border-color: var(--border);
+}
+.art-sticker {
+  border: 1px solid #c7d2fe;
+  color: var(--coral);
+}
+.art-caption,
+.art-note {
+  font-weight: 500;
+  font-size: 14px;
+  color: var(--muted);
+}
+.art-note svg {
+  stroke: var(--muted);
+}
+.step.active .step-number {
+  border-color: var(--yellow);
+}
+.panel-title {
+  border-bottom: 1px solid var(--border);
+}
+.panel-title h2 {
+  font-size: 15px;
+  font-weight: 600;
+}
+.tip strong {
+  font-size: 14px;
+  font-weight: 600;
+}
+.tip {
+  border-width: 1px;
+}
+.thumbnail-card.selected,
+.reading-card.selected {
+  box-shadow: 0 0 0 1px var(--select-line);
+}
+.sidebar-add,
+.add-card {
+  border: 1px dashed #c7c7d1;
+}
+.action-grid button {
+  border-color: var(--border);
+}
+.segmented button.active {
+  background: #fff;
+  color: var(--ink);
+  box-shadow: var(--sh-2);
+}
+.guide-card-icon,
+.guide-step {
+  border: 0;
+  background: var(--mint);
+  color: var(--coral);
+}
+.guide-note {
+  border-left-width: 3px;
+}
+.drop-screen {
+  border: 2px dashed var(--coral);
+}

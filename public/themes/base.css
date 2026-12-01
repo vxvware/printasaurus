@@ -1,0 +1,544 @@
+/*
+ * Shared layer for the style previews at /1/ … /10/.
+ * It re-points every hard-coded colour, shadow, corner and tilt in the app's
+ * stylesheets at a custom property, so each numbered theme is mostly a list of
+ * values. Nothing here is loaded by the real site at "/".
+ */
+:root {
+  --body: "Nunito Sans", ui-sans-serif, system-ui, sans-serif;
+  --surface-2: #f3ead8; /* sidebars, toolbars, footers */
+  --stage: #efe4d1; /* the desk behind pages */
+  --stage-dot: #cdbd9f;
+  --hover: #eee3f4;
+  --focus: #7b4e92;
+  --note: #fff1bf; /* tips and warnings */
+  --note-border: #c3a252;
+  --warning-ink: #795019;
+  --on-accent: var(--ink); /* text on --yellow */
+  --yellow-hover: #ffe599;
+  --lavender-hover: #d7c1ed;
+  --peach: #f8dbc4;
+  --sticker: #eeb6a2;
+  --supplies: #f0f2df;
+  --danger: #9c3f31;
+  --logo-bg: #382d3b;
+  --backdrop: #30213670;
+  --crop: #7b4e92;
+  --crop-tag: #694080;
+  --crop-tag-ink: #fff;
+
+  /* Real paper stays paper-coloured, whatever the theme. */
+  --sheet: #fff;
+  --sheet-ink: #382d3b;
+  --sheet-muted: #6c615f;
+  --sheet-border: #cbbda9;
+
+  /* Shadows */
+  --shadow: var(--ink);
+  --shadow-soft: #e4d4b9;
+  --shadow-faint: color-mix(in srgb, var(--shadow) 14%, transparent);
+  --sh-1: 2px 2px 0 var(--shadow);
+  --sh-2: 2px 3px 0 var(--shadow);
+  --sh-2h: 3px 4px 0 var(--shadow);
+  --sh-3: 5px 5px 0 var(--shadow);
+  --sh-modal: 7px 8px 0 color-mix(in srgb, var(--shadow) 45%, transparent);
+  --sh-soft: 4px 5px 0 var(--shadow-soft);
+  --sh-faint: 4px 5px 0 var(--shadow-faint);
+  --sh-paper: 0 2px 6px #00000014;
+  --sh-upload: 5px 5px 0 var(--shadow-soft);
+  --sh-upload-h: 5px 5px 0 var(--yellow);
+  --sh-art: 6px 7px 0 var(--shadow);
+  --sh-step: 3px 3px 0 var(--shadow);
+  --lift: translate(-1px, -1px); /* button hover nudge */
+
+  /* Outlines: --line for structure, --select-line for the chosen page. */
+  --line: var(--ink);
+  --select-line: var(--ink);
+  /* 1 keeps the tight display-type tracking, 0 removes it. */
+  --track: 1;
+
+  /* Corners */
+  --r-sm: 5px;
+  --r-md: 8px;
+  --r-lg: 12px;
+  --r-xl: 15px;
+  --r-pill: 20px;
+  --r-round: 50%;
+
+  /* 1 keeps the hand-made tilts on small UI pieces, 0 straightens them. */
+  --rot: 1;
+
+  /* Mascot */
+  --dino-body: #a9cf9a;
+  --dino-belly: #d9e7b6;
+  --dino-spikes: #e88b6d;
+  --dino-cheek: #ef9f87;
+  --dino-book: #bca3dc;
+  --dino-page: #fff9e8;
+  --dino-star: #f8d86d;
+  --art-cover: var(--yellow);
+  --art-ink: var(--on-accent);
+}
+:root {
+  font-family: var(--body);
+}
+
+/* ---------- outlines and tracking ---------- */
+.topbar,
+.workflow,
+.button,
+.step-number,
+.sidebar-add,
+.panel-title,
+.document-card,
+.add-card,
+.action-grid button,
+.toast,
+.insert-modal,
+.busy-modal,
+.drop-screen,
+.brand > .dino.small,
+.upload-zone,
+.upload-icon,
+.sample-button,
+.making-steps li,
+.making-number,
+.site-nav a[aria-current="page"],
+.guide-card,
+.guide-card-icon,
+.guide-step {
+  border-color: var(--line);
+}
+.thumbnail-card.selected,
+.reading-card.selected {
+  border-color: var(--select-line);
+}
+.brand {
+  letter-spacing: calc(-1.2px * var(--track));
+}
+.intro h1 {
+  letter-spacing: calc(-2.6px * var(--track));
+}
+.editor-heading h1,
+.art-book > strong {
+  letter-spacing: calc(-1px * var(--track));
+}
+.guides-page h1 {
+  letter-spacing: calc(-1.8px * var(--track));
+}
+.making-steps h2 {
+  letter-spacing: calc(-0.25px * var(--track));
+}
+@media (max-width: 520px) {
+  .intro h1 {
+    letter-spacing: calc(-1.7px * var(--track));
+  }
+}
+
+/* ---------- focus ---------- */
+button:focus-visible,
+a:focus-visible,
+[role="button"]:focus-visible,
+.guide-section pre:focus-visible,
+.guide-details summary:focus-visible {
+  outline-color: var(--focus);
+}
+input:focus,
+select:focus,
+textarea:focus {
+  outline-color: var(--focus);
+}
+
+/* ---------- buttons ---------- */
+.button {
+  border-radius: var(--r-md);
+  box-shadow: var(--sh-2);
+}
+.button:hover {
+  background: var(--yellow);
+  color: var(--on-accent);
+  transform: var(--lift);
+  box-shadow: var(--sh-2h);
+}
+.button.primary {
+  color: var(--on-accent);
+}
+.button.primary:hover {
+  background: var(--yellow-hover);
+}
+.icon-button {
+  border-radius: var(--r-sm);
+}
+.icon-button:hover {
+  background: var(--hover);
+}
+
+/* ---------- top bar ---------- */
+.brand > .dino.small {
+  border-radius: var(--r-lg);
+  box-shadow: var(--sh-1);
+  transform: rotate(calc(-6deg * var(--rot)));
+}
+.dino circle {
+  fill: var(--dino-eye, var(--paper));
+}
+.privacy {
+  border-radius: var(--r-pill);
+}
+.site-nav a {
+  border-radius: var(--r-md);
+}
+.site-nav a[aria-current="page"] {
+  color: var(--on-accent);
+  box-shadow: var(--sh-1);
+}
+
+/* ---------- workflow steps ---------- */
+.step-number {
+  border-radius: var(--r-round);
+}
+.step.active .step-number {
+  color: var(--on-accent);
+  box-shadow: var(--sh-1);
+}
+.step-chevron {
+  color: var(--border);
+}
+
+/* ---------- workspace ---------- */
+.page-sidebar,
+.workspace-footer,
+.canvas-toolbar {
+  background: var(--surface-2);
+}
+.thumbnail-card {
+  border-radius: var(--r-md);
+}
+.thumbnail-card:hover {
+  background: var(--hover);
+}
+.thumbnail-card.selected {
+  background: var(--mint);
+  box-shadow: var(--sh-1);
+}
+.sidebar-add {
+  border-radius: var(--r-sm);
+}
+.thumbnail-paper,
+.reading-paper,
+.export-paper {
+  background: var(--sheet);
+  box-shadow: var(--sh-paper);
+}
+.crop-paper,
+.empty-page,
+.sheet-diagram,
+.canvas-loading {
+  background: var(--sheet);
+}
+.thumbnail-paper,
+.reading-paper,
+.empty-page,
+.sheet-diagram,
+.canvas-loading,
+.crop-paper,
+.export-paper {
+  --ink: var(--sheet-ink);
+  --muted: var(--sheet-muted);
+  --border: var(--sheet-border);
+  color: var(--sheet-muted);
+}
+.crop-paper,
+.sheet-diagram {
+  box-shadow: var(--sh-faint);
+}
+.canvas-stage {
+  background-color: var(--stage);
+  background-image: radial-gradient(var(--stage-dot) 0.6px, transparent 0.6px);
+}
+.reading-grid,
+.sheet-plan,
+.export-preview {
+  background: var(--stage);
+}
+.crop-selection {
+  border-color: var(--crop);
+}
+.crop-tag {
+  background: var(--crop-tag);
+  color: var(--crop-tag-ink);
+}
+.crop-handle {
+  border-color: var(--crop);
+}
+
+/* ---------- panel ---------- */
+input,
+select,
+textarea {
+  border-radius: var(--r-sm);
+}
+.tip {
+  background: var(--note);
+  border-color: var(--note-border);
+  border-radius: var(--r-tip, 4px 14px 12px 8px);
+}
+.warning {
+  background: var(--note);
+  color: var(--warning-ink);
+  border-radius: var(--r-sm);
+}
+.segmented {
+  background: var(--soft);
+  border-radius: var(--r-sm);
+}
+.segmented button.active {
+  color: var(--on-accent);
+}
+.selected-detail {
+  border-color: var(--border);
+  border-radius: var(--r-md);
+}
+.action-grid button {
+  border-radius: var(--r-sm);
+}
+.action-grid button:hover {
+  background: var(--hover);
+}
+.action-grid .danger-text {
+  color: var(--danger);
+}
+.reinsertion-note {
+  background: var(--mint);
+}
+.reading-card {
+  border-radius: var(--r-md);
+}
+.reading-card.selected {
+  box-shadow: var(--sh-1);
+}
+.reading-card:hover {
+  background: var(--hover);
+}
+
+/* ---------- documents ---------- */
+.document-card {
+  border-radius: var(--r-lg);
+  box-shadow: var(--sh-soft);
+}
+.add-card {
+  background: var(--hover);
+  border-radius: var(--r-md);
+}
+
+/* ---------- overlays ---------- */
+.toast {
+  border-radius: var(--r-md);
+  box-shadow: var(--sh-faint);
+}
+.toast.error {
+  border-color: var(--danger);
+  color: var(--danger);
+}
+.modal-backdrop {
+  background: var(--backdrop);
+}
+.insert-modal,
+.busy-modal {
+  border-radius: var(--r-xl);
+  box-shadow: var(--sh-modal);
+}
+.drop-screen {
+  background: color-mix(in srgb, var(--paper) 95%, transparent);
+  border-radius: var(--r-xl);
+}
+
+/* ---------- welcome ---------- */
+.welcome-points span:nth-child(n) svg {
+  color: var(--coral);
+}
+.upload-zone {
+  border-radius: var(--r-lg);
+  box-shadow: var(--sh-upload);
+}
+.upload-zone:hover,
+.upload-zone:focus-visible {
+  background: var(--note);
+  box-shadow: var(--sh-upload-h);
+}
+.upload-icon {
+  color: var(--on-accent);
+  border-radius: var(--r-md);
+  transform: rotate(calc(-5deg * var(--rot)));
+}
+.sample-button {
+  border-radius: var(--r-md);
+  box-shadow: var(--sh-2);
+}
+.sample-button:hover {
+  background: var(--lavender-hover);
+  transform: var(--lift);
+  box-shadow: var(--sh-2h);
+}
+.art-sheet {
+  box-shadow: var(--sh-faint);
+}
+.fake-lines {
+  background: repeating-linear-gradient(
+    to bottom,
+    var(--border) 0,
+    var(--border) 2px,
+    transparent 2px,
+    transparent 11px
+  );
+}
+.art-book {
+  background: var(--art-cover);
+  color: var(--art-ink);
+  border-color: var(--art-ink);
+  box-shadow: var(--sh-art);
+}
+.book-spine {
+  border-left-color: color-mix(in srgb, var(--art-ink) 35%, transparent);
+}
+.book-spine::before,
+.book-spine::after {
+  border-color: var(--art-ink);
+  background: var(--white);
+}
+.book-footer {
+  border-top-color: var(--art-ink);
+}
+.art-sticker {
+  background: var(--sticker);
+  box-shadow: var(--sh-step);
+}
+.making-steps li {
+  border-radius: var(--r-lg);
+  box-shadow: var(--sh-step);
+}
+.making-steps li:nth-child(3) {
+  background: var(--peach);
+}
+.making-number {
+  border-radius: var(--r-round);
+}
+.book-buddy [fill="#a9cf9a"] {
+  fill: var(--dino-body);
+}
+.book-buddy [fill="#d9e7b6"] {
+  fill: var(--dino-belly);
+}
+.book-buddy [fill="#e88b6d"] {
+  fill: var(--dino-spikes);
+}
+.book-buddy [fill="#ef9f87"] {
+  fill: var(--dino-cheek);
+}
+.book-buddy [fill="#bca3dc"] {
+  fill: var(--dino-book);
+}
+.book-buddy [fill="#fff9e8"] {
+  fill: var(--dino-page);
+}
+.book-buddy [fill="#f8d86d"] {
+  fill: var(--dino-star);
+}
+
+/* ---------- footer ---------- */
+.vxvware-mark {
+  background: var(--logo-bg);
+  border-radius: var(--r-lg);
+}
+
+/* ---------- guides ---------- */
+.guide-card {
+  border-radius: var(--r-xl);
+  box-shadow: var(--sh-3);
+}
+.guide-card:hover {
+  background: var(--note);
+}
+.guide-card-icon {
+  border-radius: var(--r-md);
+  transform: rotate(calc(-5deg * var(--rot)));
+}
+.guide-section {
+  border-radius: var(--r-lg);
+}
+.guide-section a {
+  text-decoration-color: var(--muted);
+}
+.guide-step {
+  color: var(--on-accent);
+  border-radius: var(--r-md);
+  box-shadow: var(--sh-1);
+  transform: rotate(calc(-4deg * var(--rot)));
+}
+.supplies-section {
+  background: var(--supplies);
+}
+.scaling-gotcha {
+  background: var(--note);
+}
+.guide-section pre {
+  border-radius: var(--r-md);
+}
+
+/* ---------- the preview switcher (not part of the app) ---------- */
+.theme-switcher {
+  position: fixed;
+  left: 12px;
+  bottom: 12px;
+  z-index: 45;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 4px;
+  border-radius: 999px;
+  background: #16161aee;
+  color: #f4f4f5;
+  font:
+    500 12px/1 ui-sans-serif,
+    system-ui,
+    sans-serif;
+  letter-spacing: 0;
+  box-shadow: 0 4px 18px #0000004d;
+  -webkit-font-smoothing: antialiased;
+}
+.theme-switcher span {
+  padding: 0 8px;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.theme-switcher b {
+  font-weight: 700;
+}
+.theme-switcher a {
+  display: grid;
+  place-items: center;
+  min-width: 28px;
+  height: 28px;
+  padding: 0 8px;
+  border-radius: 999px;
+  color: inherit;
+  background: #ffffff1f;
+  text-decoration: none;
+  font-size: 12px;
+}
+.theme-switcher a[aria-label] {
+  font-size: 17px;
+  padding: 0 0 2px;
+}
+.theme-switcher a:hover {
+  background: #ffffff3d;
+}
+.theme-switcher a:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+@media print {
+  .theme-switcher {
+    display: none;
+  }
+}

@@ -1,0 +1,245 @@
+/* 3 · Swiss — white, black and one red; heavy grotesk, strict edges. */
+@font-face {
+  font-family: "Archivo";
+  src: url("/themes/fonts/archivo-latin-wght-normal.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+:root {
+  --ink: #0a0a0a;
+  --ink-hover: #000;
+  --muted: #5a5a5a;
+  --border: #cfcfcf;
+  --paper: #fff;
+  --white: #fff;
+  --coral: #e30613;
+  --yellow: #e30613;
+  --on-accent: #fff;
+  --yellow-hover: #b3040e;
+  --mint: #f0f0f0;
+  --lavender: #f0f0f0;
+  --lavender-hover: #e2e2e2;
+  --peach: #f0f0f0;
+  --soft: #f4f4f4;
+  --surface-2: #f4f4f4;
+  --stage: #e9e9e9;
+  --stage-dot: transparent;
+  --hover: #ebebeb;
+  --focus: #e30613;
+  --note: #f4f4f4;
+  --note-border: #0a0a0a;
+  --warning-ink: #0a0a0a;
+  --sticker: #e30613;
+  --supplies: #f4f4f4;
+  --danger: #b3040e;
+  --logo-bg: #0a0a0a;
+  --backdrop: #0a0a0a99;
+  --crop: #e30613;
+  --crop-tag: #e30613;
+  --display: "Archivo", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --body: "Archivo", "Helvetica Neue", Helvetica, Arial, sans-serif;
+
+  --sh-1: none;
+  --sh-2: none;
+  --sh-2h: none;
+  --sh-3: none;
+  --sh-modal: 0 30px 80px #0006;
+  --sh-soft: none;
+  --sh-faint: none;
+  --sh-upload: none;
+  --sh-upload-h: none;
+  --sh-art: none;
+  --sh-step: none;
+  --sh-paper: 0 0 0 1px #cfcfcf;
+  --lift: none;
+  --r-sm: 0;
+  --r-md: 0;
+  --r-lg: 0;
+  --r-xl: 0;
+  --r-pill: 0;
+  --r-tip: 0;
+  --rot: 0;
+  --track: 1.25;
+
+  --dino-body: #e30613;
+  --dino-belly: #fff;
+  --dino-spikes: #0a0a0a;
+  --dino-cheek: #ff9aa0;
+  --dino-book: #0a0a0a;
+  --dino-page: #fff;
+  --dino-star: #0a0a0a;
+  --art-cover: #fff;
+  --art-ink: #0a0a0a;
+}
+h1,
+.brand,
+.art-book > strong {
+  font-weight: 900 !important;
+}
+.topbar {
+  border-bottom-width: 6px;
+}
+.brand > .dino.small {
+  background: var(--coral);
+  color: #fff;
+  border: 0;
+}
+.dino circle {
+  fill: var(--coral);
+}
+.tagline {
+  border-left: 2px solid var(--ink);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 10px;
+  font-weight: 700;
+}
+.privacy {
+  border: 0;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 10px;
+}
+.site-nav a,
+.button,
+.sample-button {
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 11px;
+  font-weight: 800;
+}
+.site-nav a[aria-current="page"] {
+  border-color: var(--coral);
+}
+.button,
+.sample-button {
+  border-width: 2px;
+}
+.button:hover {
+  border-color: var(--coral);
+}
+.button.primary {
+  border-color: var(--coral);
+}
+.sample-button {
+  background: var(--ink);
+  color: #fff;
+}
+.sample-button:hover {
+  background: var(--coral);
+  border-color: var(--coral);
+}
+.intro h1 {
+  line-height: 0.98;
+}
+.intro h1 em::after {
+  display: none;
+}
+.welcome-eyebrow {
+  color: var(--ink);
+}
+.welcome-eyebrow svg {
+  color: var(--coral);
+}
+.upload-zone {
+  border: 2px solid var(--ink);
+  border-left: 14px solid var(--coral);
+}
+.upload-zone:hover,
+.upload-zone:focus-visible {
+  background: var(--soft);
+}
+.upload-icon {
+  border: 0;
+}
+.making-steps {
+  gap: 24px;
+}
+.making-steps li:nth-child(n) {
+  background: none;
+  border: 0;
+  border-top: 6px solid var(--ink);
+  padding-inline: 0;
+}
+.making-steps li:first-child {
+  border-top-color: var(--coral);
+}
+.making-number {
+  border: 0;
+  background: none;
+  width: auto;
+  font-size: 34px;
+  font-weight: 900;
+  letter-spacing: -2px;
+}
+.making-steps h2 {
+  font-size: 17px;
+  font-weight: 800;
+}
+.art-sheet.sheet-middle {
+  background: var(--coral);
+}
+.art-sheet,
+.art-book {
+  border-radius: 0;
+}
+.art-sticker {
+  border: 0;
+  color: #fff;
+}
+.art-caption,
+.art-note {
+  text-transform: uppercase;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+}
+.workflow {
+  border-bottom-width: 2px;
+}
+.step.active::after {
+  height: 6px;
+  border-radius: 0;
+}
+.step-number {
+  border-width: 2px;
+}
+.panel-title {
+  border-bottom-width: 4px;
+}
+.panel-title h2 {
+  font-weight: 900;
+  letter-spacing: -0.5px;
+}
+.tip,
+.guide-note {
+  border-width: 0;
+  border-left: 6px solid var(--coral);
+}
+.document-card,
+.guide-card,
+.insert-modal,
+.busy-modal,
+.toast {
+  border-width: 2px;
+}
+.guide-card-icon {
+  background: var(--coral);
+  color: #fff;
+  border: 0;
+}
+.guide-section {
+  border-width: 0;
+  border-top: 2px solid var(--ink);
+  padding-inline: 0;
+}
+.supplies-section {
+  padding-inline: 24px;
+}
+.segmented button.active {
+  box-shadow: none;
+}
+.site-footer {
+  border-top: 6px solid var(--ink);
+  background: #fff;
+}

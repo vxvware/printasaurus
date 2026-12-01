@@ -789,15 +789,19 @@ export default function App() {
             </section>
             <picture className="welcome-art">
               <source
-                srcSet="/booklet-open.webp"
+                srcSet="/booklet-natural-small-still.webp"
+                media="(max-width: 850px) and (prefers-reduced-motion: reduce)"
+              />
+              <source
+                srcSet="/booklet-natural-still.webp"
                 media="(prefers-reduced-motion: reduce)"
               />
               <source
-                srcSet="/booklet-opening-small.webp"
+                srcSet="/booklet-natural-small.webp"
                 media="(max-width: 850px)"
               />
               <img
-                src="/booklet-opening.webp"
+                src="/booklet-natural.webp"
                 alt="A printed, stapled booklet opening to show two pages of a paper"
                 width="800"
                 height="720"
